@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2012 VMware, Inc.
+ * Copyright (c) 2012 - 2013 VMware, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * which accompanies this distribution, and is available at
@@ -13,25 +13,18 @@ package org.cloudfoundry.ide.eclipse.internal.server.core.tunnel;
 import java.util.List;
 
 /**
- * Using getters and setters for JSON serialisation.
+ * 
+ * Using getters and setters with no-argument constructors for JSON serialisation
  * 
  */
 public class ServerService {
 
 	private List<ServiceCommand> commands;
 
-	private String serviceName;
-
-	private String vendor;
-
-	private String version;
+	private ServiceInfo serviceInfo;
 
 	public ServerService() {
 
-	}
-
-	public String getServiceName() {
-		return serviceName;
 	}
 
 	public List<ServiceCommand> getCommands() {
@@ -42,24 +35,12 @@ public class ServerService {
 		this.commands = commands;
 	}
 
-	public void setServiceName(String serviceName) {
-		this.serviceName = serviceName;
+	public ServiceInfo getServiceInfo() {
+		return serviceInfo;
 	}
 
-	public String getVendor() {
-		return vendor;
-	}
-
-	public void setVendor(String vendor) {
-		this.vendor = vendor;
-	}
-
-	public String getVersion() {
-		return version;
-	}
-
-	public void setVersion(String version) {
-		this.version = version;
+	public void setServiceInfo(ServiceInfo serviceInfo) {
+		this.serviceInfo = serviceInfo;
 	}
 
 }
