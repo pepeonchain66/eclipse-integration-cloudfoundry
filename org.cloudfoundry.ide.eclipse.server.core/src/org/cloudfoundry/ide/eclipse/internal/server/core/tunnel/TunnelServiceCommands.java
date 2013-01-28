@@ -15,10 +15,11 @@ import java.util.List;
 
 /**
  * 
- * Using getters and setters with no-argument constructors for JSON serialisation
+ * Using getters and setters with no-argument constructors for JSON
+ * serialisation
  * 
  */
-public class TunnelServiceCommands {
+public class TunnelServiceCommands implements ITunnelServiceCommands {
 
 	private List<ServerService> services;
 

@@ -17,17 +17,17 @@ package org.cloudfoundry.ide.eclipse.internal.server.core.tunnel;
  */
 public enum ServiceInfo {
 
-	BLOB_SERVICE("blob"),
+	blob("blob"),
 
-	MONGODB_SERVICE("mongodb"),
+	mongodb("mongodb"),
 
-	MYSQL_SERVICE("mysql"),
+	mysql("mysql"),
 
-	POSTGRESQL_SERVICE("postgresql"),
+	postgresql("postgresql"),
 
-	RABBITMQ_SERVICE("rabbitmq"),
+	rabbitmq("rabbitmq"),
 
-	REDIS_SERVICE("redis");
+	redis("redis");
 
 	private final String vendor;
 
