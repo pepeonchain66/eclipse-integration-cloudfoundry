@@ -10,6 +10,7 @@
  *******************************************************************************/
 package org.cloudfoundry.ide.eclipse.internal.server.ui.console;
 
+
 /**
  * Console content type indicating that content is coming from a remote file and
  * should be streamed to the console.
