@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2013 Pivotal Software, Inc.
+ * Copyright (c) 2013, 2014 Pivotal Software, Inc.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v1.0
  * which accompanies this distribution, and is available at
@@ -20,17 +20,28 @@ import org.eclipse.core.runtime.IProgressMonitor;
  */
 public abstract class BehaviourOperation implements ICloudFoundryOperation {
 
-	private final CloudFoundryServerBehaviour behaviour;
+	protected final CloudFoundryServerBehaviour behaviour;
 
 	public BehaviourOperation(CloudFoundryServerBehaviour behaviour) {
 		this.behaviour = behaviour;
 	}
 
 	public void run(IProgressMonitor monitor) throws CoreException {
-		behaviour.stopRefreshModules();
 		performOperation(monitor);
-		// Only trigger a refresh IF the operation succeeded. 
-		behaviour.refreshModules(monitor);
+		// Only trigger a refresh IF the operation succeeded.
+		refresh(monitor);
+	}
+
+
+
+	/**
+	 * Gets invoked after the operation completes. Does not get called if an
+	 * operation failed.
+	 * @param monitor
+	 * @throws CoreException
+	 */
+	protected void refresh(IProgressMonitor monitor) throws CoreException {
+		behaviour.getRefreshHandler().fireRefreshEvent(monitor);
 	}
 
 	protected abstract void performOperation(IProgressMonitor monitor) throws CoreException;
