@@ -27,7 +27,7 @@ public class LocalStdErrorConsoleStream extends LocalConsoleStream {
 		super(SWT.COLOR_RED);
 	}
 
-	public IContentType getConsoleType() {
+	public IContentType getContentType() {
 		return StdContentType.STD_ERROR;
 	}
 
