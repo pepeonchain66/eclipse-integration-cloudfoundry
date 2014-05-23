@@ -19,41 +19,31 @@
  ********************************************************************************/
 package org.cloudfoundry.ide.eclipse.internal.server.ui;
 
-import org.cloudfoundry.ide.eclipse.internal.server.core.ServerCredentialsValidationStatics;
 import org.eclipse.core.runtime.IStatus;
 
 /**
- * Event fired by a UI part when value changes have occured in the part's
- * controls
+ * Event fired by a component, like a UI part, when state in that component has
+ * changed.
  */
 public class PartChangeEvent {
 
 	private final IStatus status;
 
-	private final Object data;
+	private final IEventSource<?> source;
 
-	private final UIPart source;
+	private final Object data;
 
 	private final int type;
 
-
-
-	public PartChangeEvent(Object data, IStatus status, UIPart source) {
-		this(data, status, source, ServerCredentialsValidationStatics.EVENT_NONE);
-	}
-
-	public PartChangeEvent(Object data, IStatus status, UIPart source, int type) {
-		this.data = data;
-		this.status = status;
+	public PartChangeEvent(Object data, IStatus status, IEventSource<?> source, int type) {
 		this.source = source;
+		this.status = status;
+		this.data = data;
+
 		this.type = type;
 	}
 
-	public int getType() {
-		return type;
-	}
-
-	public UIPart getSource() {
+	public IEventSource<?> getSource() {
 		return source;
 	}
 
@@ -61,8 +51,17 @@ public class PartChangeEvent {
 		return status;
 	}
 
+	public int getType() {
+		return type;
+	}
+
 	public Object getData() {
 		return data;
+	}
+
+	@Override
+	public String toString() {
+		return getStatus() != null ? getStatus().toString() : super.toString();
 	}
 
 }
