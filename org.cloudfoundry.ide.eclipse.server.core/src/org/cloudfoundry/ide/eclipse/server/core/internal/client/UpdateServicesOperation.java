@@ -19,29 +19,28 @@
  ********************************************************************************/
 package org.cloudfoundry.ide.eclipse.server.core.internal.client;
 
+import java.util.List;
+
+import org.cloudfoundry.client.lib.domain.CloudService;
 import org.cloudfoundry.ide.eclipse.server.core.internal.ServerEventHandler;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 
-public class UpdateServicesOperation extends AbstractCloudOperation {
+public class UpdateServicesOperation extends BehaviourOperation {
 
-	private final BaseClientRequest<?> request;
+	private final BaseClientRequest<List<CloudService>> request;
 
-	protected UpdateServicesOperation(BaseClientRequest<?> request, CloudFoundryServerBehaviour behaviour) {
-		super(behaviour);
+	protected UpdateServicesOperation(BaseClientRequest<List<CloudService>> request,
+			CloudFoundryServerBehaviour behaviour) {
+		super(behaviour, null);
 		this.request = request;
 	}
 
 	@Override
-	protected void refresh(IProgressMonitor monitor) throws CoreException {
-		// Do not refresh modules for service changes. Just notify that
-		// services have changed
-		ServerEventHandler.getDefault().fireServicesUpdated(getBehaviour().getCloudFoundryServer());
-	}
-
-	@Override
-	protected void performOperation(IProgressMonitor monitor) throws CoreException {
-		request.run(monitor);
+	public void run(IProgressMonitor monitor) throws CoreException {
+		List<CloudService> existingServices = request.run(monitor);
+		ServerEventHandler.getDefault().fireServicesUpdated(getBehaviour().getCloudFoundryServer(),
+				existingServices);
 	}
 
 }
