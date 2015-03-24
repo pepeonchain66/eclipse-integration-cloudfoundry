@@ -28,6 +28,7 @@ import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Status;
 import org.eclipse.core.runtime.jobs.Job;
 import org.eclipse.jface.action.Action;
+import org.eclipse.osgi.util.NLS;
 import org.eclipse.wst.server.core.IModule;
 
 public class RemapToProjectEditorAction extends Action {
@@ -50,8 +51,7 @@ public class RemapToProjectEditorAction extends Action {
 		final CloudFoundryApplicationModule appModule = cloudServer.getExistingCloudModule(module);
 		if (appModule != null && editorPage.getSite() != null && editorPage.getSite().getShell() != null) {
 
-			Job job = new Job("Module Command") //$NON-NLS-1$
-			{
+			Job job = new Job(NLS.bind(Messages.UPDATE_PROJECT_MAPPING, appModule.getDeployedApplicationName())) {
 				protected IStatus run(IProgressMonitor monitor) {
 					try {
 						new MapToProjectOperation(appModule, editorPage.getCloudServer(), editorPage.getSite()
@@ -65,9 +65,7 @@ public class RemapToProjectEditorAction extends Action {
 				}
 			};
 
-			job.setSystem(true);
 			job.schedule();
 		}
-
 	}
 }
